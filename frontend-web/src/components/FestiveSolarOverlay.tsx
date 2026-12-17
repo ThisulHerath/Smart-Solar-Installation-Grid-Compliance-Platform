@@ -9,7 +9,7 @@ type SnowflakeStyle = CSSProperties & {
   '--snow-opacity': number;
 };
 
-const snowflakes = Array.from({ length: 34 }, (_, index) => {
+const snowflakes = Array.from({ length: 46 }, (_, index) => {
   const seed = index + 1;
   return {
     left: `${(seed * 37) % 101}%`,
@@ -65,6 +65,14 @@ function SnowCoveredSolarGraphic() {
         <path d="M8 38C19 32 32 42 48 34M4 64C22 56 36 70 51 60" fill="none" stroke="#eff9f7" strokeWidth="3" strokeLinecap="round" />
       </g>
 
+      <g className="festive-solar-scene__gifts" transform="translate(231 177)">
+        <rect x="0" y="9" width="27" height="24" rx="3" fill="#d9444c" />
+        <path d="M13.5 9V33M0 18H27" stroke="#f4cb63" strokeWidth="3" />
+        <path d="M13 9C5 7 5 0 10 1C14 2 15 8 15 8M14 9C22 7 22 0 17 1C14 2 13 8 13 8" fill="none" stroke="#f4cb63" strokeWidth="2" />
+        <rect x="31" y="16" width="22" height="18" rx="3" fill="#65a947" />
+        <path d="M42 16V34M31 23H53" stroke="#eff7df" strokeWidth="2.5" />
+      </g>
+
       <g className="festive-solar-scene__sparkles" fill="#ffffff">
         <circle cx="35" cy="58" r="3" />
         <circle cx="104" cy="28" r="2" />
@@ -80,6 +88,13 @@ function SnowCoveredSolarGraphic() {
 export function FestiveSolarOverlay() {
   return (
     <div className="festive-overlay" aria-hidden="true">
+      <div className="festive-garland festive-garland--left">
+        <i /><i /><i /><i /><b /><b /><b />
+      </div>
+      <div className="festive-garland festive-garland--right">
+        <i /><i /><i /><i /><b /><b /><b />
+      </div>
+
       <div className="festive-lights">
         {Array.from({ length: 12 }, (_, index) => (
           <i key={index} className={`festive-light festive-light--${index % 4}`} />
@@ -88,6 +103,12 @@ export function FestiveSolarOverlay() {
 
       <div className="festive-ornament festive-ornament--left"><i /></div>
       <div className="festive-ornament festive-ornament--right"><i /></div>
+
+      <div className="festive-season-ribbon">
+        <span>✦</span>
+        <b>Merry &amp; bright</b>
+        <small>Powered by clean energy</small>
+      </div>
 
       <div className="festive-snow" role="presentation">
         {snowflakes.map((flake, index) => (

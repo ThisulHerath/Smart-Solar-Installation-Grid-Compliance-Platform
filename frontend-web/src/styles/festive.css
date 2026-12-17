@@ -8,6 +8,71 @@
   contain: strict;
 }
 
+/* Evergreen corners frame the experience without covering interactive content. */
+.festive-garland {
+  position: absolute;
+  top: -8px;
+  display: flex;
+  width: 150px;
+  height: 62px;
+  align-items: flex-start;
+  filter: drop-shadow(0 7px 8px rgba(21, 65, 47, .14));
+}
+.festive-garland--left { left: -16px; rotate: -5deg; }
+.festive-garland--right { right: -16px; rotate: 5deg; scale: -1 1; }
+.festive-garland i {
+  position: absolute;
+  top: 9px;
+  left: calc(var(--leaf, 0) * 28px);
+  width: 58px;
+  height: 18px;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, #1e7350, #3f9660);
+  transform-origin: left center;
+}
+.festive-garland i:nth-child(1) { --leaf: 0; rotate: 18deg; }
+.festive-garland i:nth-child(2) { --leaf: 1; top: 19px; rotate: -13deg; }
+.festive-garland i:nth-child(3) { --leaf: 2; rotate: 15deg; }
+.festive-garland i:nth-child(4) { --leaf: 3; top: 18px; rotate: -12deg; }
+.festive-garland b {
+  position: absolute;
+  top: 27px;
+  left: 59px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d83f47;
+  box-shadow: inset -2px -2px 0 rgba(117, 17, 24, .16), 0 2px 4px rgba(64, 13, 18, .18);
+}
+.festive-garland b:nth-of-type(2) { top: 35px; left: 69px; }
+.festive-garland b:nth-of-type(3) { top: 24px; left: 76px; }
+
+.festive-season-ribbon {
+  position: absolute;
+  top: 45px;
+  left: 50%;
+  display: grid;
+  min-width: 185px;
+  justify-items: center;
+  gap: 1px;
+  padding: 7px 18px 8px;
+  border: 1px solid rgba(255,255,255,.86);
+  border-radius: 999px;
+  background: linear-gradient(120deg, rgba(154, 30, 39, .94), rgba(204, 54, 61, .94));
+  box-shadow: 0 10px 24px rgba(85, 22, 28, .16);
+  color: #fff;
+  translate: -50% 0;
+  backdrop-filter: blur(9px);
+  animation: festive-ribbon-glow 3.2s ease-in-out infinite alternate;
+}
+.festive-season-ribbon span { position: absolute; top: 50%; left: 10px; color: #f7d36c; translate: 0 -50%; }
+.festive-season-ribbon b { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+.festive-season-ribbon small { color: #ffe8d8; font-size: 7px; letter-spacing: .04em; }
+@keyframes festive-ribbon-glow {
+  from { box-shadow: 0 8px 20px rgba(85, 22, 28, .13); }
+  to { box-shadow: 0 10px 28px rgba(179, 40, 48, .28), 0 0 14px rgba(247, 211, 108, .14); }
+}
+
 .festive-snow { position: absolute; inset: -16vh 0 0; overflow: hidden; }
 .festive-snowflake {
   --snow-left: 50%;
@@ -139,6 +204,7 @@
 .festive-solar-scene { display: block; width: 100%; height: auto; }
 .festive-solar-scene__tree { transform-origin: 282px 177px; animation: festive-tree-breathe 3.4s ease-in-out infinite alternate; }
 .festive-solar-scene__sparkles { animation: festive-sparkle 1.9s ease-in-out infinite alternate; }
+.festive-solar-scene__gifts { animation: festive-gifts-bounce 2.8s ease-in-out infinite alternate; transform-origin: 255px 210px; }
 .festive-solar-float__label {
   display: grid;
   max-width: 230px;
@@ -158,6 +224,32 @@
 @keyframes festive-float { from { translate: 0 0; } to { translate: 0 -8px; } }
 @keyframes festive-tree-breathe { from { scale: .99; } to { scale: 1.025; } }
 @keyframes festive-sparkle { from { opacity: .3; } to { opacity: 1; } }
+@keyframes festive-gifts-bounce { from { translate: 0 0; } to { translate: 0 -3px; } }
+
+/* Give key surfaces a restrained seasonal finish. */
+.member-home-nav,
+.eco-nav,
+.auth-home-navbar {
+  background-image: linear-gradient(100deg, rgba(255,255,255,.96), rgba(249,253,247,.96), rgba(255,248,248,.96));
+  box-shadow: 0 7px 24px rgba(17, 70, 60, .06), inset 0 -2px 0 rgba(195, 50, 57, .08);
+  backdrop-filter: blur(12px);
+}
+
+:is(.workspace-card, .admin-metric-card, .staff-dashboard-metrics article, .project-survey-card)::before {
+  position: absolute;
+  z-index: 0;
+  top: 10px;
+  right: 12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d94a50;
+  box-shadow: 10px 5px 0 #eec65b, 18px -1px 0 #62a845;
+  content: '';
+  opacity: .7;
+  pointer-events: none;
+}
+:is(.workspace-card, .admin-metric-card, .staff-dashboard-metrics article, .project-survey-card) { position: relative; }
 
 /* Snow settles on the most visible solar-themed surfaces. */
 .eco-landing .hero-photo::before,
@@ -218,6 +310,9 @@
   .festive-solar-float__label { display: none; }
   .festive-ornament--right { display: none; }
   .festive-snowflake:nth-child(3n) { display: none; }
+  .festive-season-ribbon { top: 39px; scale: .88; }
+  .festive-garland { scale: .82; }
+  .festive-garland--right { scale: -.82 .82; }
 }
 
 @media (max-width: 600px) {
@@ -227,6 +322,10 @@
   .festive-ornament { height: 53px; scale: .78; }
   .festive-solar-float { right: -64px; bottom: -28px; width: 190px; opacity: .5; }
   .festive-snowflake:nth-child(2n) { display: none; }
+  .festive-season-ribbon { top: 10px; min-width: 0; padding: 6px 12px; }
+  .festive-season-ribbon small,
+  .festive-season-ribbon span { display: none; }
+  .festive-garland { display: none; }
   .eco-landing .hero-photo::before,
   .staff-dashboard-hero::after,
   .admin-welcome-card::after { height: 9px; }
@@ -238,6 +337,8 @@
   .festive-ornament,
   .festive-solar-float,
   .festive-solar-scene__tree,
-  .festive-solar-scene__sparkles { animation: none !important; }
+  .festive-solar-scene__sparkles,
+  .festive-solar-scene__gifts,
+  .festive-season-ribbon { animation: none !important; }
   .festive-snowflake { display: none; }
 }
