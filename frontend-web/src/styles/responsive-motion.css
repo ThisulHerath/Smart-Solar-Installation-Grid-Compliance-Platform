@@ -2,10 +2,23 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 124px;
+  scrollbar-gutter: stable;
 }
 
 body { overflow-x: hidden; }
 img, svg { max-width: 100%; }
+
+/* Keep route changes calm and prevent sudden content jumps while lazy pages open. */
+.route-motion-frame {
+  width: 100%;
+  min-height: min(62vh, 720px);
+}
+
+.member-home-nav,
+.eco-nav,
+.auth-home-navbar {
+  transition: min-height 220ms ease, padding 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+}
 
 :where(a, button, input, select, textarea, [role='button'], [role='tab'], [role='option']) {
   -webkit-tap-highlight-color: transparent;
@@ -31,6 +44,10 @@ img, svg { max-width: 100%; }
   transition-timing-function: cubic-bezier(.2, .75, .25, 1);
 }
 
+:where(.glass-panel, .card, .detail-card, .inventory-panel, .workspace-card, .project-survey-card) {
+  transition: border-color 210ms ease, box-shadow 210ms ease, transform 210ms ease;
+}
+
 :where(.btn, button, a, [role='button'], [role='tab']):focus-visible {
   outline: 3px solid rgba(105, 182, 59, .38);
   outline-offset: 3px;
@@ -48,6 +65,10 @@ img, svg { max-width: 100%; }
 
   :where(.admin-sidebar-link, .member-home-nav nav a, .eco-nav nav a):hover {
     transform: translateX(2px);
+  }
+
+  :where(.glass-panel, .card, .detail-card, .inventory-panel, .workspace-card):hover {
+    box-shadow: 0 16px 38px rgba(19, 67, 62, .1) !important;
   }
 }
 
